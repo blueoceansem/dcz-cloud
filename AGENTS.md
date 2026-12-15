@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Landing page
+- The LP lives in `src/routes/index.tsx`, composed from `src/components/landing/*` (sections, decor, Reveal, LeadForm). Why: one page, sections kept out of the route file.
+- Copy is fixed by the owner's brief: change wording only when asked; decoration must not add new text. Why: the owner asked for the copy verbatim.
+- Section breaks own their `Wave` dividers; the wave colour is the neighbour section's background set via text colour. Why: gradients can't be matched by a fill from the other side.
+- Entrance animation = `<Reveal>` (adds `.is-visible`); icon motion = `animate-*` tokens in `src/styles.css`. Why: one motion vocabulary, honours reduced motion.
+- Lead form: `submitLead` (`src/lib/leads.functions.ts`) validates with `leadSchema`, inserts into `lead_submissions` with the admin client, then `notifyOwner`. The table has no anon access. Why: leads are private and must never be lost to a failed email.
