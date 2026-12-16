@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import {
-  CloudEcosystem,
   Faq,
   FinalCta,
   Footer,
@@ -44,7 +43,6 @@ function Index() {
         <Services />
         <Steps />
         <Tech />
-        <CloudEcosystem />
         <Why />
         <Faq />
         <FinalCta />

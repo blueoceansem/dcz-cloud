@@ -10,7 +10,6 @@ import {
   FileCheck2,
   Gauge,
   HelpCircle,
-  ImageIcon,
   Infinity as InfinityIcon,
   MessagesSquare,
   Receipt,
@@ -289,41 +288,6 @@ const CLOUD_PROVIDERS = [
   { name: "Oracle Cloud (OCI)", logo: "oracle.png" },
 ];
 
-export function CloudEcosystem() {
-  return (
-    <section aria-labelledby="ecossistema-cloud" className="bg-background py-20 lg:py-28">
-      <div className={cn(container, "grid items-center gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16")}>
-        <div>
-          <p className="font-semibold text-primary">Ecossistema cloud</p>
-          <h2
-            id="ecossistema-cloud"
-            className="mt-5 text-3xl leading-tight font-semibold tracking-tight text-navy sm:text-[2.6rem]"
-          >
-            A melhor plataforma para cada desafio.
-          </h2>
-          <p className="mt-5 max-w-md text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Arquitetura independente de fornecedor, com especialistas nas principais nuvens do mercado.
-          </p>
-        </div>
-        <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-3">
-          {CLOUD_PROVIDERS.map(({ name, logo }) => (
-            <li key={name} className="flex min-w-0 flex-col items-center justify-center gap-4 bg-card px-3 py-6 text-center">
-              <img
-                src={`/cloud-logos/${logo}`}
-                alt=""
-                loading="lazy"
-                decoding="async"
-                className="h-12 w-16 object-contain mix-blend-multiply"
-              />
-              <span className="text-sm font-semibold text-navy">{name}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-}
-
 export function Tech() {
   return (
     <section className="relative overflow-hidden bg-background py-20 lg:py-28">
@@ -426,16 +390,23 @@ export function Why() {
       <div className={cn(container, "relative mt-14 text-on-dark")}>
         <Reveal>
           <div className="glass-card rounded-2xl p-6 sm:p-8">
-            <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-              {[0, 1, 2, 3].map((i) => (
-                <div key={i} className="flex h-20 items-center justify-center rounded-xl border border-dashed border-on-dark/30 text-on-dark/40">
-                  <ImageIcon className="h-6 w-6 animate-twinkle" style={{ animationDelay: `${i * 0.6}s` }} />
-                </div>
+            <p className="mb-5 text-center text-sm font-semibold">Ecossistema cloud</p>
+            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+              {CLOUD_PROVIDERS.map(({ name, logo }) => (
+                <li key={name} className="flex min-w-0 flex-col items-center justify-center gap-3 rounded-xl bg-white px-2 py-4 text-center">
+                  <img
+                    src={`/cloud-logos/${logo}`}
+                    alt=""
+                    width={64}
+                    height={40}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-10 w-16 object-contain mix-blend-multiply"
+                  />
+                  <span className="text-xs font-semibold leading-snug text-navy">{name}</span>
+                </li>
               ))}
-            </div>
-            <p className="mt-5 text-center text-sm text-on-dark/75">
-              Espaço para logos e cases de clientes, mediante autorização da DCZ.
-            </p>
+            </ul>
           </div>
         </Reveal>
       </div>
