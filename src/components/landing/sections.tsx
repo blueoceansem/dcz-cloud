@@ -280,12 +280,12 @@ const TECH: ReadonlyArray<{ icon: LucideIcon; title: string; text: string }> = [
 ];
 
 const CLOUD_PROVIDERS = [
-  { name: "Amazon Web Services", logo: "aws.png" },
-  { name: "Google Cloud Platform", logo: "google-cloud.png" },
-  { name: "Microsoft Azure", logo: "azure.png" },
-  { name: "Cloudflare", logo: "cloudflare.png" },
-  { name: "DigitalOcean", logo: "digitalocean.png" },
-  { name: "Oracle Cloud (OCI)", logo: "oracle.png" },
+  { name: "Amazon Web Services", logo: "aws.svg" },
+  { name: "Google Cloud Platform", logo: "google-cloud.svg" },
+  { name: "Microsoft Azure", logo: "azure.svg" },
+  { name: "Cloudflare", logo: "cloudflare.svg" },
+  { name: "DigitalOcean", logo: "digitalocean.svg" },
+  { name: "Oracle Cloud (OCI)", logo: "oracle.svg" },
 ];
 
 export function Tech() {
@@ -401,7 +401,7 @@ export function Why() {
                     height={40}
                     loading="lazy"
                     decoding="async"
-                    className="h-10 w-16 object-contain mix-blend-multiply"
+                    className="h-10 w-16 object-contain"
                   />
                   <span className="text-xs font-semibold leading-snug text-navy">{name}</span>
                 </li>
