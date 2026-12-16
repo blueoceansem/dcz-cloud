@@ -22,6 +22,12 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
+import awsLogo from "@/assets/cloud-logos/aws.svg?url";
+import googleCloudLogo from "@/assets/cloud-logos/google-cloud.svg?url";
+import azureLogo from "@/assets/cloud-logos/azure.svg?url";
+import cloudflareLogo from "@/assets/cloud-logos/cloudflare.svg?url";
+import digitalOceanLogo from "@/assets/cloud-logos/digitalocean.svg?url";
+import oracleLogo from "@/assets/cloud-logos/oracle.svg?url";
 import logo from "@/assets/dcz-logo.png.asset.json";
 import {
   Accordion,
@@ -280,12 +286,12 @@ const TECH: ReadonlyArray<{ icon: LucideIcon; title: string; text: string }> = [
 ];
 
 const CLOUD_PROVIDERS = [
-  { name: "Amazon Web Services", logo: "aws.svg" },
-  { name: "Google Cloud Platform", logo: "google-cloud.svg" },
-  { name: "Microsoft Azure", logo: "azure.svg" },
-  { name: "Cloudflare", logo: "cloudflare.svg" },
-  { name: "DigitalOcean", logo: "digitalocean.svg" },
-  { name: "Oracle Cloud (OCI)", logo: "oracle.svg" },
+  { name: "Amazon Web Services", logo: awsLogo },
+  { name: "Google Cloud Platform", logo: googleCloudLogo },
+  { name: "Microsoft Azure", logo: azureLogo },
+  { name: "Cloudflare", logo: cloudflareLogo },
+  { name: "DigitalOcean", logo: digitalOceanLogo },
+  { name: "Oracle Cloud (OCI)", logo: oracleLogo },
 ];
 
 export function Tech() {
@@ -395,7 +401,7 @@ export function Why() {
               {CLOUD_PROVIDERS.map(({ name, logo }) => (
                 <li key={name} className="flex min-w-0 flex-col items-center justify-center gap-3 rounded-xl bg-white px-2 py-4 text-center">
                   <img
-                    src={`/cloud-logos/${logo}`}
+                    src={logo}
                     alt=""
                     width={64}
                     height={40}
