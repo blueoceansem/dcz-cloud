@@ -59,7 +59,7 @@ export function Header() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-card shadow-xs">
       <div className={cn(container, "flex h-16 items-stretch justify-between")}>
-        <a href="#topo" className="flex items-center" aria-label="DCZ">
+        <a href="https://dcz.tec.br/" className="flex items-center" aria-label="Site oficial da DCZ">
           <img src={logo.url} alt="DCZ" width={380} height={224} className="h-11 w-auto" fetchPriority="high" />
         </a>
         <a
@@ -280,6 +280,50 @@ const TECH: ReadonlyArray<{ icon: LucideIcon; title: string; text: string }> = [
   { icon: CloudCog, title: "Migração para Cloud", text: "Avaliamos sua estrutura atual, planejamos a migração para a nuvem e acompanhamos sua operação depois da implementação." },
 ];
 
+const CLOUD_PROVIDERS = [
+  { name: "Amazon Web Services", logo: "aws.png" },
+  { name: "Google Cloud Platform", logo: "google-cloud.png" },
+  { name: "Microsoft Azure", logo: "azure.png" },
+  { name: "Cloudflare", logo: "cloudflare.png" },
+  { name: "DigitalOcean", logo: "digitalocean.png" },
+  { name: "Oracle Cloud (OCI)", logo: "oracle.png" },
+];
+
+export function CloudEcosystem() {
+  return (
+    <section aria-labelledby="ecossistema-cloud" className="bg-background py-20 lg:py-28">
+      <div className={cn(container, "grid items-center gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16")}>
+        <div>
+          <p className="font-semibold text-primary">Ecossistema cloud</p>
+          <h2
+            id="ecossistema-cloud"
+            className="mt-5 text-3xl leading-tight font-semibold tracking-tight text-navy sm:text-[2.6rem]"
+          >
+            A melhor plataforma para cada desafio.
+          </h2>
+          <p className="mt-5 max-w-md text-base leading-relaxed text-muted-foreground sm:text-lg">
+            Arquitetura independente de fornecedor, com especialistas nas principais nuvens do mercado.
+          </p>
+        </div>
+        <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-3">
+          {CLOUD_PROVIDERS.map(({ name, logo }) => (
+            <li key={name} className="flex min-w-0 flex-col items-center justify-center gap-4 bg-card px-3 py-6 text-center">
+              <img
+                src={`/cloud-logos/${logo}`}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                className="h-12 w-16 object-contain mix-blend-multiply"
+              />
+              <span className="text-sm font-semibold text-navy">{name}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
 export function Tech() {
   return (
     <section className="relative overflow-hidden bg-background py-20 lg:py-28">
@@ -473,9 +517,9 @@ export function Footer() {
   return (
     <footer className="bg-navy py-10 text-on-dark">
       <div className={cn(container, "flex flex-col items-center justify-between gap-5 sm:flex-row")}>
-        <span className="rounded-xl bg-card px-4 py-2">
+        <a href="https://dcz.tec.br/" className="rounded-xl bg-card px-4 py-2">
           <img src={logo.url} alt="DCZ" width={380} height={224} loading="lazy" className="h-9 w-auto" />
-        </span>
+        </a>
         <p className="text-sm text-on-dark/70">© 2026 DCZ. Todos os direitos reservados.</p>
       </div>
     </footer>
